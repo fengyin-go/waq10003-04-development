@@ -1,0 +1,58 @@
+{
+  "resourceId": "profile-SK-B101-v3",
+  "sketchRegNo": "SK-B101",
+  "sketchName": "沿线剖面核对草图",
+  "surveyArea": "北岭测区",
+  "versionCode": "v3",
+  "versionLabel": "第三版",
+  "effectiveAt": "2026-11-22T14:00:00+08:00",
+  "title": "北岭步道沿线剖面（第三版高程核对件）",
+  "datum": "1985国家高程基准",
+  "segments": [
+    {
+      "name": "北坡",
+      "start": 116,
+      "finish": 238,
+      "unit": "米",
+      "chainageFrom": 0,
+      "chainageTo": 122,
+      "elevFrom": 116.0,
+      "elevTo": 238.0,
+      "note": "北岭步道上坡段"
+    },
+    {
+      "name": "山脊",
+      "start": 238,
+      "finish": 351,
+      "unit": "米",
+      "chainageFrom": 122,
+      "chainageTo": 246,
+      "elevFrom": 238.0,
+      "elevTo": 351.0,
+      "note": "山脊线，最高点附近"
+    },
+    {
+      "name": "东谷",
+      "start": 351,
+      "finish": 127,
+      "unit": "米",
+      "chainageFrom": 246,
+      "chainageTo": 380,
+      "elevFrom": 351.0,
+      "elevTo": 127.0,
+      "note": "东谷下坡至谷底"
+    }
+  ],
+  "checkpoints": [
+    { "id": "BL-CP01", "elev": 116.0, "note": "北坡起点" },
+    { "id": "BL-CP02", "elev": 351.0, "note": "山脊最高点" },
+    { "id": "BL-CP03", "elev": 127.0, "note": "东谷终点" }
+  ],
+  "reviewChecks": [
+    "北坡：116 至 238 米，与第三版草图一致",
+    "山脊：238 至 351 米，与第三版草图一致",
+    "东谷：351 至 127 米，与第三版草图一致",
+    "本件只对应北岭测区 SK-B101；与西台 SK-W62 同名但登记号、测区不同，不得顶替"
+  ],
+  "revisionNote": "第三版统一北岭步道三段高程注记"
+}

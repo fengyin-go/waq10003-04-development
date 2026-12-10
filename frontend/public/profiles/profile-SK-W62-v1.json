@@ -1,0 +1,18 @@
+{
+  "resourceId": "profile-SK-W62-v1",
+  "sketchRegNo": "SK-W62",
+  "sketchName": "沿线剖面核对草图",
+  "surveyArea": "西台测区",
+  "versionCode": "v1",
+  "versionLabel": "第一版",
+  "effectiveAt": "2026-10-12T09:00:00+08:00",
+  "title": "西台沿线剖面（第一版外业草测）",
+  "datum": "1985国家高程基准",
+  "segments": [
+    { "name": "西台口", "start": 103, "finish": 116, "unit": "米", "note": "草测" },
+    { "name": "台心坪", "start": 116, "finish": 138, "unit": "米", "note": "草测" },
+    { "name": "西崖脚", "start": 138, "finish": 128, "unit": "米", "note": "草测" },
+    { "name": "西沟尾", "start": 128, "finish": 125, "unit": "米", "note": "草测" }
+  ],
+  "revisionNote": "第一版外业草图，仅记录大致起伏"
+}

@@ -29,7 +29,7 @@ export function listEntries(key: string, filters: Record<string, string> = {}): 
   return { items: matched, total: matched.length, page: 1, size: matched.length }
 }
 
-export function createEntry(key: string, values: Record<string, string>): ActionResult {
+export function createEntry(key: string, values: Record<string, string>): ActionResult & { id?: number } {
   const meta = moduleMeta(key)
   const missing = domainFor(key).validate(values)
   if (missing.length) {
@@ -45,7 +45,32 @@ export function createEntry(key: string, values: Record<string, string>): Action
     abnormal: false,
   }
   saveRows(key, [...rows, entry])
-  return { ok: true, message: `${meta.entity}已登记` }
+  return { ok: true, message: `${meta.entity}已登记`, id }
+}
+
+/** 局部更新一条记录（质量检查台账回写、版本生效同步等场景使用） */
+export function updateEntry(
+  key: string,
+  id: number,
+  patch: Partial<EntryRow>,
+): ActionResult & { row?: EntryRow } {
+  const meta = moduleMeta(key)
+  const rows = listRows(key)
+  const index = rows.findIndex((row) => Number(row.id) === id)
+  if (index < 0) {
+    return { ok: false, message: `没有找到编号为 ${id} 的${meta.entity}` }
+  }
+  const updated: EntryRow = { ...rows[index], ...patch, id: rows[index].id }
+  const next = [...rows]
+  next[index] = updated
+  saveRows(key, next)
+  return { ok: true, message: `${meta.entity}已更新`, row: updated }
+}
+
+/** 按业务字段（通常是登记编号）查找记录 */
+export function findEntryByField(key: string, field: string, value: string): EntryRow | undefined {
+  const target = value.trim()
+  return listRows(key).find((row) => String(row[field] ?? '').trim() === target)
 }
 
 export function runAction(key: string, id: number, action: string): ActionResult {

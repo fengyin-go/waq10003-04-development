@@ -1,0 +1,17 @@
+{
+  "resourceId": "profile-SK-B101-v1",
+  "sketchRegNo": "SK-B101",
+  "sketchName": "沿线剖面核对草图",
+  "surveyArea": "北岭测区",
+  "versionCode": "v1",
+  "versionLabel": "第一版",
+  "effectiveAt": "2026-10-14T09:30:00+08:00",
+  "title": "北岭步道沿线剖面（第一版草测）",
+  "datum": "1985国家高程基准",
+  "segments": [
+    { "name": "北坡", "start": 112, "finish": 230, "unit": "米", "note": "草测" },
+    { "name": "山脊", "start": 230, "finish": 340, "unit": "米", "note": "草测" },
+    { "name": "东谷", "start": 340, "finish": 125, "unit": "米", "note": "草测" }
+  ],
+  "revisionNote": "第一版外业草测"
+}

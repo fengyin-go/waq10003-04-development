@@ -1,0 +1,56 @@
+{
+  "resourceId": "profile-SK-B101-v4",
+  "sketchRegNo": "SK-B101",
+  "sketchName": "沿线剖面核对草图",
+  "surveyArea": "北岭测区",
+  "versionCode": "v4",
+  "versionLabel": "第四版",
+  "effectiveAt": "2026-12-10T09:12:00+08:00",
+  "title": "北岭步道沿线剖面（第四版修正件）",
+  "datum": "1985国家高程基准",
+  "segments": [
+    {
+      "name": "北坡",
+      "start": 116,
+      "finish": 239,
+      "unit": "米",
+      "chainageFrom": 0,
+      "chainageTo": 122,
+      "elevFrom": 116.0,
+      "elevTo": 239.0,
+      "note": "第四版微调山脊入口高程"
+    },
+    {
+      "name": "山脊",
+      "start": 239,
+      "finish": 352,
+      "unit": "米",
+      "chainageFrom": 122,
+      "chainageTo": 246,
+      "elevFrom": 239.0,
+      "elevTo": 352.0,
+      "note": "第四版据复测修正最高点"
+    },
+    {
+      "name": "东谷",
+      "start": 352,
+      "finish": 130,
+      "unit": "米",
+      "chainageFrom": 246,
+      "chainageTo": 380,
+      "elevFrom": 352.0,
+      "elevTo": 130.0,
+      "note": "第四版修正东谷终点高程 127→130"
+    }
+  ],
+  "checkpoints": [
+    { "id": "BL-CP01", "elev": 116.0, "note": "北坡起点" },
+    { "id": "BL-CP02", "elev": 352.0, "note": "山脊最高点（修正）" },
+    { "id": "BL-CP03", "elev": 130.0, "note": "东谷终点（修正）" }
+  ],
+  "reviewChecks": [
+    "第四版需重新核对北坡、山脊、东谷三段修正值",
+    "第三版复核意见仍然按 SK-B101 第三版原件查回，不因版本生效而删除或改挂"
+  ],
+  "revisionNote": "绘图员确认第四版生效：修正山脊、东谷高程；生效后尚缺第四版剖面复核"
+}

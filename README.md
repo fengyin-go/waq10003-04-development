@@ -61,6 +61,38 @@ npm run build
 | 质量检查 | `qacheck` | 质量检查 | 检查项、检查结论、检查日期 |
 | 数据交付 | `datapack` | 数据交付 | 交付内容、接收单位、交付日期 |
 
+## 草图剖面核对与补测台账场景
+
+外业草图中，西台测区 `SK-W62` 与北岭测区 `SK-B101` 是**同名草图**（均名「沿线剖面核对草图」）。
+现场路线图册默认入口 `/desk.html` 保持原样：点击「查看沿线剖面」才动态加载 `profile.js`，
+仍渲染北岭步道的北坡、山脊、东谷三段。
+
+新增的「从实际草图查看沿线剖面」能力按 **登记编号 + 生效版本** 锁定原件：
+
+- 外业草图模块按「测区名称 = 西台」检索只命中 `SK-W62`；每行新增「查看沿线剖面」入口，
+  跳到 `/desk.html?sketch=SK-W62&version=第三版` 的草图模式。
+- 草图模式按需 `fetch` `public/profiles/profile-<登记号>-<版本>.json`
+  （点击前剖面资源请求为 0）；首次加载中断会显示「重试」，在原页面重试同一原件资源，
+  失败尝试不留档，补测单只记录实际成功使用的那一份剖面。
+- 剖面复核与补测台账在 `/review`（侧栏「剖面复核台账」）与质量检查模块内嵌面板
+  （`src/scenario/`）：
+  - 受理补测时严格校验登记号/测区/名称，同名的另一测区草图不能顶替；
+  - 复核意见绑定 `登记号 + 版本 + 剖面资源`，可按草图原件查回（`retrieveOpinionsByOriginal`）；
+  - 北岭原单 `BC-BL-2026-014` 为「已领用」，已带第三版意见 `RV-BL-0001`；
+    绘图员确认第四版生效后，原单实际核对版本仍锁定第三版，并标出「缺第四版复核」，
+    版本更正只追加复核要求，**不会多开补测单**；
+  - 北岭原单与西台新单 `BC-XT-*` 独立保留；迟到的旧请求只归档到原北岭单；
+  - 剖面复核结果通过 `createSupplement` 回写 `qacheck` 质量检查台账
+    （更新原单 `QACH-XT-2026-062` / `QACH-BL-2026-031` 并新增 `-HXn` 回写记录），
+    台账记录与补测单、原单双向关联。
+- 场景状态持久化在 localStorage `survey-station:scenario-v1`，剖面加载回执在
+  `survey-station:profile-receipts`，跨页上下文在 `survey-station:pending-qa`；
+  验收脚本也可通过 `window.SurveyScenario` 读取/驱动上述流程。
+- 规则测试：`cd frontend && npx vitest run tests/scenario.test.ts`。
+- 1280×800 Chromium 端到端验收脚本（自动起静态服务器指向 `dist`）：
+  `/opt/s11-browser/bin/python -I /workspace/verify/e2e_check.py`
+  （可用 `E2E_BASE=http://127.0.0.1:5173` 指向已启动的 dev / preview 服务）。
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走

@@ -28,6 +28,20 @@
       </span>
     </p>
 
+    <div v-if="meta.key === 'sketchbook'" class="sketch-scenario-banner" data-testid="sketch-scenario-banner">
+      <div>
+        <strong>西台 SK-W62 与北岭 SK-B101 是同名草图（均名「沿线剖面核对草图」）。</strong>
+        按测区查「西台」只命中 SK-W62；从实际草图进入沿线剖面时，按登记号与生效版本加载原件，同名他区件不能顶替。
+        现场路线图册的默认入口仍照常打开北岭三段（北坡、山脊、东谷）。
+      </div>
+      <div class="banner-links">
+        <a class="btn" href="/desk.html" data-testid="default-atlas-entry">打开默认现场路线图册</a>
+        <RouterLink class="btn primary" to="/review" data-testid="open-review-workspace">剖面复核与补测台账</RouterLink>
+      </div>
+    </div>
+
+    <QaLedgerPanel v-if="meta.key === 'qacheck'" />
+
     <form class="filter-bar" @submit.prevent="reload">
       <label v-for="field in filterFields" :key="field" class="filter-item">
         <span>{{ field }}</span>
@@ -50,6 +64,16 @@
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
+            <button
+              v-if="meta.key === 'sketchbook'"
+              class="link profile-entry"
+              type="button"
+              :data-testid="`sketch-profile-${row.id}`"
+              :data-reg="String(row['登记编号'] ?? '')"
+              @click="openAtlasForSketch(row)"
+            >
+              查看沿线剖面
+            </button>
             <button
               v-for="action in meta.actions"
               :key="action"
@@ -94,7 +118,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import {
   createEntry,
@@ -104,6 +128,7 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import QaLedgerPanel from '@/scenario/QaLedgerPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -150,6 +175,22 @@ function openCreate() {
   showCreate.value = true
 }
 
+// 从实际草图进入现场路线图册的草图模式：把登记号与当前生效版本带给图册页，
+// 图册只加载该登记号 + 版本对应的剖面原件，不使用默认的北岭三段。
+function openAtlasForSketch(row: EntryRow) {
+  const reg = String(row['登记编号'] ?? '').trim()
+  const version = String(row['生效版本'] ?? '').trim()
+  const params = new URLSearchParams()
+  if (reg) params.set('sketch', reg)
+  if (version) params.set('version', version)
+  const query = params.toString()
+  window.location.href = query ? `/desk.html?${query}` : '/desk.html'
+}
+
+function handleDataChanged() {
+  void reload()
+}
+
 async function submitCreate() {
   creating.value = true
   errorMessage.value = ''
@@ -190,5 +231,12 @@ async function reload() {
   }
 }
 
-onMounted(reload)
+onMounted(() => {
+  window.addEventListener('survey-station:changed', handleDataChanged)
+  void reload()
+})
+
+onUnmounted(() => {
+  window.removeEventListener('survey-station:changed', handleDataChanged)
+})
 </script>

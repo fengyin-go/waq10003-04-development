@@ -1,0 +1,18 @@
+{
+  "resourceId": "profile-SK-W62-v2",
+  "sketchRegNo": "SK-W62",
+  "sketchName": "沿线剖面核对草图",
+  "surveyArea": "西台测区",
+  "versionCode": "v2",
+  "versionLabel": "第二版",
+  "effectiveAt": "2026-10-28T10:00:00+08:00",
+  "title": "西台沿线剖面（第二版）",
+  "datum": "1985国家高程基准",
+  "segments": [
+    { "name": "西台口", "start": 104, "finish": 117, "unit": "米", "note": "入口控制点 XT-CP01" },
+    { "name": "台心坪", "start": 117, "finish": 140, "unit": "米", "note": "台地缓坡" },
+    { "name": "西崖脚", "start": 140, "finish": 129, "unit": "米", "note": "陡坎下缘（估读）" },
+    { "name": "西沟尾", "start": 129, "finish": 126, "unit": "米", "note": "终点控制点 XT-CP02" }
+  ],
+  "revisionNote": "第二版为首次全线高程注记，西崖脚段为估读"
+}

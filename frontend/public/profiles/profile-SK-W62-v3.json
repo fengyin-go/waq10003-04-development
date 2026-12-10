@@ -1,0 +1,67 @@
+{
+  "resourceId": "profile-SK-W62-v3",
+  "sketchRegNo": "SK-W62",
+  "sketchName": "沿线剖面核对草图",
+  "surveyArea": "西台测区",
+  "versionCode": "v3",
+  "versionLabel": "第三版",
+  "effectiveAt": "2026-11-20T08:30:00+08:00",
+  "title": "西台沿线剖面（高程核对原件）",
+  "datum": "1985国家高程基准",
+  "segments": [
+    {
+      "name": "西台口",
+      "start": 104,
+      "finish": 118,
+      "unit": "米",
+      "chainageFrom": 0,
+      "chainageTo": 96,
+      "elevFrom": 104.2,
+      "elevTo": 118.0,
+      "note": "入口控制点 XT-CP01"
+    },
+    {
+      "name": "台心坪",
+      "start": 118,
+      "finish": 142,
+      "unit": "米",
+      "chainageFrom": 96,
+      "chainageTo": 214,
+      "elevFrom": 118.0,
+      "elevTo": 142.6,
+      "note": "台地缓坡，草图注记一致"
+    },
+    {
+      "name": "西崖脚",
+      "start": 142,
+      "finish": 131,
+      "unit": "米",
+      "chainageFrom": 214,
+      "chainageTo": 305,
+      "elevFrom": 142.6,
+      "elevTo": 131.4,
+      "note": "陡坎下缘，注意高差"
+    },
+    {
+      "name": "西沟尾",
+      "start": 131,
+      "finish": 126,
+      "unit": "米",
+      "chainageFrom": 305,
+      "chainageTo": 421,
+      "elevFrom": 131.4,
+      "elevTo": 126.8,
+      "note": "终点控制点 XT-CP02"
+    }
+  ],
+  "checkpoints": [
+    { "id": "XT-CP01", "elev": 104.2, "note": "西台口" },
+    { "id": "XT-CP02", "elev": 126.8, "note": "西沟尾" }
+  ],
+  "reviewChecks": [
+    "四段起止高程与 SK-W62 第三版草图注记一致",
+    "XT-CP01、XT-CP02 两个控制点高程闭合",
+    "本件只对应西台测区 SK-W62，不得用北岭同名草图顶替"
+  ],
+  "revisionNote": "第三版补测西崖脚陡坎段高程，替换第二版估读值"
+}

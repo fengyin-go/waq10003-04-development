@@ -253,3 +253,14 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 外业草图同名件提示条 */
+.sketch-scenario-banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: #fdf6e9; border: 1px solid #f0dfb8; border-left: 4px solid #ab6e29;
+  border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 13px; line-height: 1.7; color: #5c4313;
+}
+.sketch-scenario-banner .banner-links { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+.row-actions .profile-entry { font-weight: 700; color: #175849; }
+.row-actions .profile-entry::before { content: "🧭 "; }
+
